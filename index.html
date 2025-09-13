@@ -1,0 +1,68 @@
+<script type="importmap">
+  {
+    "imports": {
+      "@google/genai": "https://esm.sh/@google/genai@^0.7.0",
+      "jspdf": "https://esm.sh/jspdf@2.5.1"
+    }
+  }
+  </script>
+  <!-- Add Google Fonts Link -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <div class="container">
+    <h1>Kids' Story Maker</h1>
+    <p>
+      Unleash your imagination! Describe your characters, a setting, and what should happen, and we'll write a magical story for you.
+    </p>
+    <div class="options-grid">
+      <div class="option">
+        <label for="storyLengthSelect">Story Length:</label>
+        <select id="storyLengthSelect">
+          <option value="200">Short (~200 words)</option>
+          <option value="600" selected>Medium (~600 words)</option>
+          <option value="1200">Long (~1200 words)</option>
+        </select>
+      </div>
+      <div class="option">
+        <label for="artStyleSelect">Cover Art Style:</label>
+        <select id="artStyleSelect">
+          <option value="watercolor">Watercolor</option>
+          <option value="pixel art">Pixel Art</option>
+          <option value="anime superhero style">Anime Superhero</option>
+          <option value="vintage storybook art">Vintage</option>
+        </select>
+      </div>
+      <div class="option">
+        <label for="authorNameInput">Author's Name:</label>
+        <input type="text" id="authorNameInput" placeholder="e.g., Jane Doe">
+      </div>
+    </div>
+    <textarea
+      id="promptInput"
+      placeholder="e.g., A curious fox named Finn who discovers a hidden, sparkling cave in the middle of a whispering forest."
+    ></textarea>
+    <button id="generateButton">Write My Story</button>
+    <div id="errorMessage" class="error-message"></div>
+
+    <div id="coverArtContainer" class="cover-art-container" style="display: none;">
+      <div id="coverArtLoader" class="loader"></div>
+      <img id="coverArtImage" alt="Generated Story Cover Art" style="display: none;"/>
+    </div>
+
+    <div id="storyContainer" class="story-container">
+      <!-- Story will be generated here -->
+    </div>
+
+    <div id="paginationControls" class="pagination-controls" style="display: none;">
+      <button id="prevButton">&laquo; Previous</button>
+      <span id="pageIndicator"></span>
+      <button id="nextButton">Next &raquo;</button>
+    </div>
+
+    <div id="downloadContainer" class="download-container">
+        <button id="downloadButton">Download Story as PDF</button>
+    </div>
+  </div><link rel="stylesheet" href="/index.css">
+<script type="module" src="/index.tsx"></script>
